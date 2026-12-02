@@ -1,0 +1,7 @@
+# The work protocol row.
+#
+# One host row, no configuration. The prompt text is `prompt.md` inside this
+# package, so editing the wording means editing that file and reinstalling.
+- insert:
+    - id: plan-before-work
+      name: dsh-plan-before-work

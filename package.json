@@ -1,0 +1,27 @@
+{
+  "name": "dsh-plan-before-work",
+  "version": "0.1.0",
+  "description": "A personal work protocol for DSH: investigate before acting, present a plan with per-step reasons, and stop when the approach itself becomes unworkable.",
+  "type": "module",
+  "keywords": ["dsh", "dsh-plugin", "prompt", "plan"],
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./prompt.md": "./prompt.md",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "prompt.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
