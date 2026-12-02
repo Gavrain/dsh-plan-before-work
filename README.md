@@ -61,22 +61,20 @@ dsh plugin --profile desktop add C:\路径\dsh-plan-before-work
 
 ⚠️ 注意：拷过去的目录路径和 `package.json` 里的 `name` 无关，装的时候会按目录里的 manifest 注册。
 
-**方式二：从 Git 仓库装（推送之后）**
-
-仓库推送到 GitHub 以后，在新设备上：
+**方式二：从 GitHub 装（推荐，仓库已发布）**
 
 ```powershell
-dsh plugin --profile desktop add github:<你的用户名>/dsh-plan-before-work
+dsh plugin --profile desktop add github:Gavrain/dsh-plan-before-work
 ```
 
 或者用 DSH 会话里的 `plugin_manager`：
 
 ```
 action = install_bundle
-target = github:<你的用户名>/dsh-plan-before-work
+target = github:Gavrain/dsh-plan-before-work
 ```
 
-⚠️ 前提：仓库必须真实存在。DSH 的包安装走 npm/pnpm 解析，`github:` 前缀会直接去 GitHub 拉仓库。
+⚠️ 前提：仓库公开。DSH 的包安装走 npm/pnpm 解析，`github:` 前缀会直接去 GitHub 拉仓库；私有库需要该设备已配好 git 凭证。
 
 **方式三：从打包的 tgz 装**
 
@@ -125,10 +123,15 @@ dsh-plan-before-work/
 ├── prompt.md           ★ 协议正文，改这个文件就是改行为
 ├── locale/             插件管理页显示的中英文标题和说明
 ├── icon.svg
+├── LICENSE
 └── README.md
 ```
 
-代码只有十几行：读文件、调 `ctx.systemPrompt.section()`、返回清理函数。没有工具、没有命令、没有服务依赖、不 import 任何 DSH 包。
+代码只有三十行：读文件、调 `ctx.systemPrompt.section()`、返回清理函数。没有工具、没有命令、没有服务依赖、不 import 任何 DSH 包。
+
+## 源仓库
+
+<https://github.com/Gavrain/dsh-plan-before-work>
 
 ## License
 
